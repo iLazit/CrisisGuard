@@ -1,0 +1,145 @@
+{% extends "layout.html" %}
+
+{% block head %}
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+ <style>
+
+    body {
+    background-image: none;    
+    background-color: rgba(78, 186, 236, 0.326);
+    height: auto; 
+    min-height: 100vh;
+    overflow-y: auto;            
+}
+ </style>
+{% endblock %}
+
+{% block title %}: Shelter{% endblock %}
+
+{% block body %}
+<div class="container my-5 pt-5">
+<div class="logincenter support">
+
+<form class="request" action="/shelter" method="POST" enctype="multipart/form-data">
+    <h2 style="text-align: center;">List your Shelter!</h2><hr>
+    {% if error %}
+    <div class="alert alert-warning" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="sname">Shelter Name</label>
+        <input type="text" class="form-control" id="sname" placeholder="Your Shelter's Name" required style="width: 575px;" name="shelter">
+    </div>
+    <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Your Full Name" required style="width: 575px;" name="name">
+    </div>
+    <div class="form-group">
+        <label for="phone">Contact No.</label>
+        <input type="tel" class="form-control" id="phone" placeholder="07X XXXX XXX" required style="width: 575px;" name="phone">
+    </div>
+
+    <label for="location">Location</label>
+    <div class="form-group">
+
+    <input type="hidden" name="longitude" id="longitude">
+    <input type="hidden" name="latitude" id="latitude">
+
+    <div id="map" style="height: 300px"></div>
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var map = L.map('map').setView([7.8731, 80.7718], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' , {
+            maxZoom: 19
+        }).addTo(map);  
+
+        let marker = null;
+        function setMarker(latlng) {
+            if (marker) {
+                marker.setLatLng(latlng);
+            } else {
+                marker = L.marker(latlng, { draggable: true }).addTo(map);
+            }
+            
+            document.getElementById("latitude").value = latlng.lat;
+            document.getElementById("longitude").value = latlng.lng;
+        }
+
+        map.locate({ setView: true, maxZoom: 16 });
+
+        map.on('locationfound', function(e) {
+            setMarker(e.latlng);
+            marker.bindPopup("You are here").openPopup();
+        });
+
+        map.on('locationerror', function () {
+            alert("Could not get your location");
+        });
+
+        map.on('click', function(e) {
+            setMarker(e.latlng);
+        });
+
+        map.on("dragend", function () {
+            if (marker) {
+                let pos= marker.getLatLng();
+                setMarker(pos);
+            }
+        });
+    });
+    </script>
+    </div>
+
+    <div class="form-group">
+    <label for="description">How can you support refugees?</label>
+    <textarea class="form-control" name="description" placeholder="Describe your situation" style="width: 575px; font-size: 18px;" value=""></textarea>
+    </div>
+    
+    <label for="images" style="margin-bottom: 30px;">Pictures: (Optional)</label>
+    <div class="custom-file">
+        <input
+            type="file"
+            class="custom-file-input"
+            id="images"
+            name="images[]"
+            multiple
+            accept="image/*"
+        >
+        <label class="custom-file-label" for="images" style="font-size: 18px;">
+            Choose Images
+        </label>
+    </div>
+
+    <!-- Script Sourced From ChatGPT -->
+    <script>
+    document.addEventListener("change", function (e) {
+        if (e.target.classList.contains("custom-file-input")) {
+            let fileNames = Array.from(e.target.files)
+                .map(file => file.name)
+                .join(", ");
+
+            e.target.nextElementSibling.innerText = fileNames;
+        }
+    });
+    </script>
+
+    <div class="divcenter">
+    <button type="submit" class="btn btn-success" style="width: 545px;">Submit</button>
+    </div>
+</form>
+</div>
+</div>
+{% endblock %}

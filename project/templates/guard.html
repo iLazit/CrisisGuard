@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block head %}
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+ <style>
+
+    body {
+    background-image: url(/static/images/guard.png);    
+    background-color: rgba(78, 186, 236, 0.326);
+    height: auto; 
+    min-height: 100vh;
+    overflow-y: auto;            
+}
+ </style>
+{% endblock %}
+
+{% block title %}: Guard{% endblock %}
+
+{% block body %}
+
+<div class="divcenter">
+    <a href="/shelter"><button class="guard2">
+        &#9827;&nbsp;List Shelter&nbsp;
+    </button></a>
+</div>
+<br>
+
+<div class="divcenter">
+    <a href="/map"><button class="guard2">
+        &#9882;&nbsp;Explore Map&nbsp;
+    </button></a>
+</div>
+
+{% endblock %}

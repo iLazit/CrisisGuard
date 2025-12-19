@@ -1,0 +1,110 @@
+.divcenter {
+    display: flex;
+    justify-content: center;  /* horizontal center */
+    align-items: center;      /* vertical center */
+}
+
+body {
+    background-image: url(/static/images/save.png); /* Specify the image file path */
+    background-repeat: no-repeat;            /* Prevents the image from repeating */
+    background-size: cover;                  /* Scales the image to cover the entire container */
+    background-attachment: fixed;            /* Keeps the image fixed when scrolling */
+    background-color: #cccccc;               /* A background color if the image fails to load */
+}
+
+.login {
+    width: 420px;
+    background: transparent;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: #fff;
+    border-radius: 10px;
+    padding: 30px 40px;
+    justify-content: center;
+}  
+
+.logincenter {
+    display: flex;
+    justify-content: center;  /* horizontal center */
+    align-items: center;      /* vertical center */
+    height: 80vh;            /* full page height */
+    margin: 0;                /* remove default body margin */
+}
+
+.sos {
+    width: 180px;
+    background: rgba(231, 236, 78, 0.326);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: #323202;
+    border-radius: 10px;
+    padding: 10px 10px;
+    justify-content: center;
+    font-size: 32px;
+    
+}
+
+#sos {
+    font-size: 64px;
+}
+
+.request {
+    width: 600px;
+    background: rgba(255, 255, 255, 0.71);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: #323202;
+    border-radius: 10px;
+    padding: 10px 10px;
+    justify-content: center;
+    font-size: 32px; 
+}
+
+label {
+    font-size: 24px;
+    margin-top: -20px;
+}
+
+.support {
+    position: relative; 
+    top: -80px;
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.guard {
+    width: 180px;
+    background: rgba(78, 186, 236, 0.326);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: #323202;
+    border-radius: 10px;
+    padding: 10px 10px;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.guard2 {
+    width: 360px;
+    background: rgba(78, 186, 236, 0.326);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: #323202;
+    border-radius: 10px;
+    padding: 10px 10px;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.details {
+    font-size: 30px; 
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    width: 1000px;
+}

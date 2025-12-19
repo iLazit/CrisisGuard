@@ -1,0 +1,326 @@
+{% extends "layout.html" %}
+
+{% block head %}
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+ <style>
+
+    body {
+    background-image: none;    
+    background-color: rgba(231, 236, 78, 0.326);
+    height: auto; 
+    min-height: 100vh;
+    overflow-y: auto;            
+}
+ </style>
+{% endblock %}
+
+{% block title %}: SOS{% endblock %}
+
+{% block body %}
+<div class="container my-5 pt-5">
+<div class="logincenter support">
+
+<form class="request" action="/requests" method="POST" enctype="multipart/form-data">
+    <h2 style="text-align: center;">Request Support!</h2><hr>
+    {% if error %}
+    <div class="alert alert-warning" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+  <div class="form-group">
+    <label for="name">Full Name</label>
+    <input type="text" class="form-control" id="name" placeholder="Your Full Name" required style="width: 575px;" name="name">
+  </div>
+  <div class="form-group">
+    <label for="phone">Contact No.</label>
+    <input type="tel" class="form-control" id="phone" placeholder="07X XXXX XXX" required style="width: 575px;" name="phone">
+  </div>
+  <div class="form-group col-md-4">
+    <label for="inputState">Emergency</label>
+    <select name="emergency" id="inputState" class="form-control" required style="width: 543px;">
+    <option value="" selected disabled>Choose...</option>
+    <option value="flood">Flood</option>
+    <option value="landslide">Landslide</option>
+    <option value="missing">Report Missing Person</option>
+    <option value="medical">Medical</option>
+    <option value="supplies">Supplies</option>
+    </select>
+  </div>
+
+  <div id="custom"></div>
+  <script>
+    var selectElement = document.getElementById("inputState")
+
+    selectElement.addEventListener("change", function() {
+        var selectedValue = this.value;
+        if (selectedValue == "flood") {
+            document.getElementById("custom").innerHTML = `
+                <div class="form-group">
+                    <label for="level">Water Level</label>
+                </div>
+                <div class="btn-group btn-group-toggle divcenter" data-toggle="buttons">
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="ankle" required> Ankle
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="knee"> Knee
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="waist"> Waist
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="chest"> Chest
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="head"> Head
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                <label for="people">People Affected</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="people"
+                        name="people"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value="1"
+                        required
+                    >
+                </div>`
+        } else if (selectedValue == "landslide") {
+            document.getElementById("custom").innerHTML = `
+                <div class="form-group">
+                    <label for="level">Danger Level</label>
+                </div>
+                <div class="btn-group btn-group-toggle divcenter" data-toggle="buttons">
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="early" required> Early Warning
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="active"> Active Landslide
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="dangerous"> Dangerous
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="critical"> Catastrophic
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                <label for="people">People Affected</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="people"
+                        name="people"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value="1"
+                        required
+                    >
+                </div>`
+        } else if (selectedValue == "missing") {
+            document.getElementById("custom").innerHTML = `
+            <hr><h1 class="divcenter"> Missing Person Report </h1>
+                <div class="form-group">
+                    <label for="mname">Name of Missing Person</label>
+                    <input type="text" class="form-control" id="mname" placeholder="Enter Full Name of Missing Person" required style="width: 575px;" name="mname">
+                </div>
+                <div class="form-group">
+                    <label for="mage">Age</label>
+                    <input type="number" class="form-control" id="mage" placeholder="Age" required style="width: 80px;" name="mage">
+                </div>
+                <div class="form-group">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                    </div>
+                    <div class="btn-group btn-group-toggle divcenter" data-toggle="buttons">
+                        <label class="btn btn-outline-primary">
+                            <input type="radio" name="gender" value="male" required> Male
+                        </label>
+                        <label class="btn btn-outline-primary">
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                    </div>
+                </div>
+                `
+        } else if (selectedValue == "medical") {
+            document.getElementById("custom").innerHTML = `
+                <div class="form-group">
+                    <label for="level">Patient Conditions</label>
+                </div>
+                <div class="btn-group btn-group-toggle divcenter" data-toggle="buttons">
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="early"> Conscious
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="active"> Unconsious
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="dangerous"> Injury/Bleeding
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="radio" name="level" value="critical"> Other
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="npatients">Number of Patients</label>
+                    <input type="number" class="form-control" id="npatients" placeholder="Enter the Number of Patients" required style="width: 80px;" name="people">
+                </div>
+                <div class="form-group">
+                    <label for="description">Symptoms</label>
+                    <textarea class="form-control" name="mdescription" placeholder="Brief description of the patient's symptoms" style="width: 575px; font-size: 18px;"></textarea>
+                </div>
+
+            `
+        } else if (selectedValue == "supplies") {
+            document.getElementById("custom").innerHTML = `
+                <div class="form-group">
+                    <label for="type">Supply Type</label>
+                </div>
+                <div class="btn-group btn-group-toggle divcenter" data-toggle="buttons">
+                    <label class="btn btn-outline-primary">
+                        <input type="checkbox" name="needs[]" value="food"> Food
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="checkbox" name="needs[]" value="water"> Water
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="checkbox" name="needs[]" value="medicine"> Medicine
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="checkbox" name="needs[]" value="clothing"> Clothing
+                    </label>
+                    <label class="btn btn-outline-primary">
+                        <input type="checkbox" name="needs[]" value="other"> Other
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="people">For how many people?</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="people"
+                        name="people"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value="1"
+                        required
+                    >
+                </div>
+            `
+        } else {
+            document.getElementById("custom").innerHTML = ""
+        }
+});
+
+    </script>
+
+
+    <label for="location">Location</label>
+    <div class="form-group">
+
+    <input type="hidden" name="longitude" id="longitude">
+    <input type="hidden" name="latitude" id="latitude">
+
+    <div id="map" style="height: 300px"></div>
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var map = L.map('map').setView([7.8731, 80.7718], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' , {
+            maxZoom: 19
+        }).addTo(map);  
+
+        let marker = null;
+        function setMarker(latlng) {
+            if (marker) {
+                marker.setLatLng(latlng);
+            } else {
+                marker = L.marker(latlng, { draggable: true }).addTo(map);
+            }
+            
+            document.getElementById("latitude").value = latlng.lat;
+            document.getElementById("longitude").value = latlng.lng;
+        }
+
+        map.locate({ setView: true, maxZoom: 16 });
+
+        map.on('locationfound', function(e) {
+            setMarker(e.latlng);
+            marker.bindPopup("You are here").openPopup();
+        });
+
+        map.on('locationerror', function () {
+            alert("Could not get your location");
+        });
+
+        map.on('click', function(e) {
+            setMarker(e.latlng);
+        });
+
+        map.on("dragend", function () {
+            if (marker) {
+                let pos= marker.getLatLng();
+                setMarker(pos);
+            }
+        });
+    });
+    </script>
+    </div>
+    <div class="form-group">
+    <label for="description">How can we support you?</label>
+    <textarea class="form-control" name="description" placeholder="Describe your situation" style="width: 575px; font-size: 18px;" value=""></textarea>
+    </div>
+    
+    <label for="images" style="margin-bottom: 30px;">Pictures: (Optional)</label>
+    <div class="custom-file">
+        <input
+            type="file"
+            class="custom-file-input"
+            id="images"
+            name="images[]"
+            multiple
+            accept="image/*"
+        >
+        <label class="custom-file-label" for="images" style="font-size: 18px;">
+            Choose Images
+        </label>
+    </div>
+
+    <!-- Script Sourced From ChatGPT -->
+    <script>
+    document.addEventListener("change", function (e) {
+        if (e.target.classList.contains("custom-file-input")) {
+            let fileNames = Array.from(e.target.files)
+                .map(file => file.name)
+                .join(", ");
+
+            e.target.nextElementSibling.innerText = fileNames;
+        }
+    });
+    </script>
+
+    <div class="divcenter">
+    <button type="submit" class="btn btn-success" style="width: 545px;">Submit</button>
+    </div>
+</form>
+</div>
+</div>
+{% endblock %}

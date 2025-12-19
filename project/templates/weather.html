@@ -1,0 +1,104 @@
+<!-- {% extends "layout.html" %}
+
+{% block head %}
+
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+ <style>
+
+    body {
+    background-image: none;    
+    background-color: rgb(255, 255, 255);
+    height: auto; 
+    min-height: 100vh;
+    overflow-y: auto;            
+}
+ </style>
+
+{% endblock %}
+
+{% block title %}: Weather{% endblock %}
+
+{% block body %}
+
+<div class="divcenter">
+    <h1 class="display-2">Generate Weather Report</h1>
+</div>
+<div class="divcenter">
+    Powered by AI
+</div>
+<br>
+{% if report %}
+    <div class="divcenter">
+        Weather Report Today: {{ report }}
+    </div>
+{% endif %}
+<br>
+<div class="divcenter">
+    <h3 class="display-4">Select Location</h3>
+</div>
+<form>
+    <input type="hidden" name="lat" id="latitude">
+    <input type="hidden" name="lng" id="longitude">
+
+
+    <div class="divcenter"><div id="map" style="height: 400px; width: 1000px;"></div></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var map = L.map('map').setView([7.8731, 80.7718], 7);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' , {
+                maxZoom: 19
+            }).addTo(map);  
+
+            let marker = null;
+            function setMarker(latlng) {
+                if (marker) {
+                    marker.setLatLng(latlng);
+                } else {
+                    marker = L.marker(latlng, { draggable: true }).addTo(map);
+                }
+                
+                document.getElementById("latitude").value = latlng.lat;
+                document.getElementById("longitude").value = latlng.lng;
+            }
+
+            map.locate({ setView: true, maxZoom: 16 });
+
+            map.on('locationfound', function(e) {
+                setMarker(e.latlng);
+                marker.bindPopup("You are here").openPopup();
+            });
+
+            map.on('locationerror', function () {
+                alert("Could not get your location");
+            });
+
+            map.on('click', function(e) {
+                setMarker(e.latlng);
+            });
+
+            map.on("dragend", function () {
+                if (marker) {
+                    let pos= marker.getLatLng();
+                    setMarker(pos);
+                }
+            });
+        });
+    </script>
+    <br>
+    <div class="divcenter">
+        <button type="submit" class="btn btn-success" style="width: 545px;">Generate</button>
+    </div>
+
+</form>
+
+{% endblock %} -->

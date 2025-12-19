@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block head %}
+     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+    <style>
+        body {
+        background-image: none;    
+        background-color: #ffffff;
+        height: auto; 
+        min-height: 100vh;
+        overflow-y: auto;            
+    }
+    </style>
+{% endblock %}
+
+{% block title %}: Request Details{% endblock %}
+
+{% block body %}
+    <div class="divcenter">
+        <div>
+            <h1 class="display-4">Request Details</h1>
+            <hr>
+        </div>
+    </div>
+    <div class="divcenter">
+        <div>
+            <p class="details">
+                <b>Name:</b> {{ data.name }}<br>
+                <b>Contact:</b> {{ data.contact }}<br>
+                <b>Emergency:</b> {{ data.emergency }}<br>
+                <b>Description:</b><p class="details">{{ data.desc }}</p><br>
+            </p>
+        </div>
+    </div>
+    
+    <div class="divcenter">
+        {% if data.emergency == "flood" or data.emergency == "landslide" %}
+            <p class="details">
+                <b>Disaster Level:</b> {{ emergency_data.level }}<br>
+                <b>Number of People Affected:</b> {{ emergency_data.people }}<br>
+            </p>
+        {% elif data.emergency == "missing" %}
+            <p class="details">
+                <b>Missing Person Report</b><br>
+                <b>Name:</b> {{ emergency_data.name }}<br>
+                <b>Age:</b> {{ emergency_data.age }}<br>
+                <b>Gender:</b> {{ emergency_data.gender }}<br>
+            </p>
+        {% elif data.emergency == "medical" %}
+            <p class="details">
+                <b>Patient Condition:</b> {{ emergency_data.condition }}<br>
+                <b>Number of Patients:</b> {{ emergency_data.people }}<br>
+                <b>Symptoms:</b>{{ emergency_data.symptoms }}<br>
+            </p>
+        {% elif data.emergency == "supplies" %}
+            <p class="details">
+                <b>Needs: </b>{% for need in emergency_data %}{{ need.type }}, {% endfor %}
+                <br>
+                <b>People:</b> {{ emergency_data[0].people }}<br>
+            </p>
+        {% endif %}
+    </div>
+
+    <hr><div class="divcenter"><h2 class="display-4">Location</h2></div><hr>
+    <div class="divcenter"><div id="map" style="height: 300px; width: 800px;"></div></div>
+
+    <script>
+        var req = {{ data | tojson }}
+        var map = L.map('map').setView([req.lat, req.lng], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' , {
+            maxZoom: 19
+        }).addTo(map);
+    
+        marker = L.marker([req.lat, req.lng]).addTo(map);
+    </script>
+    <br>
+
+    <hr><div class="divcenter"><h2 class="display-4">Pictures</h2></div><hr>
+    {% if images %}
+    <div class="divcenter">
+            {% for image in images %}
+                <img src="/static/uploads/requests/{{ image.filename }}" class="rounded mx-auto d-block" alt="picture of request" height="300px">
+            {% endfor %}
+    </div>
+    {% endif %}
+
+{% endblock %}
